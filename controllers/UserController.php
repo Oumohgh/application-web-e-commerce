@@ -9,9 +9,9 @@ class UserController extends  Controler
 {
     public function __construct()
     {
-        if (!Application::$app->user || Application::$app->user->role !== 0) {
-            Application::$app->response->redirect('/login');
-        }
+     
+            Application::$app->response->redirect('/home');
+        
     }
 
     public function dashboard()

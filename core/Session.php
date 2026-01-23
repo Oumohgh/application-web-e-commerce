@@ -10,7 +10,7 @@ class Session
     {
         session_start();
         $flashMessages = $_SESSION[self::FLASH_KEY] ?? [];
-        // i make referance because we take just copie of the session not the origin session
+        // je fais des références parce que nous prenons juste une copie de la session, pas la session d’origine
         foreach ($flashMessages as $key => &$flashMessage){
             // mark to be removed
             $flashMessage['removed'] = true;

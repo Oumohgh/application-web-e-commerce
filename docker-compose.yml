@@ -1,4 +1,4 @@
-services:
+service:
   mysql:
     image: mysql:8.0
     container_name: container_mysql
