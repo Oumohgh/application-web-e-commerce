@@ -57,9 +57,14 @@ class AdminController{
         require_once __DIR__ . '/../View/Admin/GestionCategories.php';
     }
 
-    public function Users(){
+    public function GetUsers(){
         $userModel = new User();
         $users = $userModel->getAllUsers();
         require_once __DIR__ . '/../View/Admin/GestionUsers.php';
     }
+    public function supprimeUsers(){
+        $userModel= new user();
+        
+    }   
+    
 }

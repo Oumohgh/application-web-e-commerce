@@ -15,7 +15,7 @@
         <aside class="w-72 bg-slate-900 text-white hidden lg:flex flex-col sticky top-0 h-screen">
             <div class="p-8">
                 <a href="/" class="text-2xl font-black tracking-tighter">
-                    DIGITAL<span class="text-blue-500">NEXUS</span>
+                    DIGITAL<span class="text-blue-500">E-commerce</span>
                 </a>
                 <p class="text-[10px] text-slate-500 font-bold uppercase tracking-[0.2em] mt-1">Administration Panel</p>
             </div>
@@ -108,7 +108,7 @@
                                         </tr>
                                     <?php endforeach; ?>
                                 <?php else: ?>
-                                    <tr><td colspan="4" class="px-8 py-12 text-center text-slate-400 font-bold">Aucun utilisateur trouvé</td></tr>
+                                    <tr><td colspan="4" class="px-8 py-12 text-center text-slate-400 font-bold">Aucun utilisateur trouve</td></tr>
                                 <?php endif; ?>
                             </tbody>
                         </table>

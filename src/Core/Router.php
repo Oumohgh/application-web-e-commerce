@@ -1,59 +1,36 @@
 <?php
-
-namespace App\Core;
-use Error;
-
-class Router
-{
-
-    public function dispatcher()
-    {
-        $uri = $_SERVER['REQUEST_URI'];
-        
-        $response = $this->resolve($uri);
-        $this->execute($response);
-        }
-    public function resolve($uri)
-    {
-        $position = strpos($uri, '?');
-        if ($position == true){
-        $controller = str_split($uri, $position);
-        $uriArray = explode("/", $controller[0]);
-        }else{
-        $uriArray = explode("/", $uri);
-        }
-        if (empty($uriArray[1])) {
-            return [
-                'controller' => 'HomeController',
-                'method' => 'Catalogue'
-            ];
-        }
-        $controller = $uriArray[1];
-        $method = $uriArray[2];
-        // $params = array_slice($uriArray, 2);
-
-        $controller = ucfirst($controller) . 'Controller';
-        return [
-            'controller' => $controller,
-            'method' => $method,
-            // 'params' => $params
-        ];
+namespace app\core;
+class Router{
+    private $routes = [
+        "GET" => [],
+        "POST" => []
+    ];
+    public function __construct(){
 
     }
+    public function add($method,$url,$controller){
+        $method = strtoupper($method);
+        $route = preg_replace('/\{[a-zA-Z0-9_]+\}/', '([a-zA-Z0-9_]+)',$url);
+        $this -> routes[$method][$route] = $controller;
 
-    public function execute($response){
-
-        $controller = "\App\Controller\\" . $response['controller'];
-        $methodName = $response['method'];
-        $params = isset($response['params']) ? $response['params'] : [];
-
-        $instance = new $controller();
-
-
-          return call_user_func(array($instance, $response['method']));
-
-    
     }
-
+    public function dispatch($uri,$method){
+      
+        $path = parse_url($uri,PHP_URL_PATH);
+        foreach ($this -> routes[$method] as $url => $callback){
+            if (preg_match('#^' . $url . '$#', $path, $matches)){
+                array_shift($matches);
+                if (is_array($callback)){
+                    $controller = new $callback[0]();
+                    $meth = $callback[1];
+                    return call_user_func([$controller,$meth],$matches);
+                }
+            }
+            
+        }
+        http_response_code(404);
+        echo "error 404 page not found";;
+        return;
+    }
 }
-
+    ?>
