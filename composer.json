@@ -1,0 +1,15 @@
+{
+    "name": "youcode/application-web-e-commerce",
+    "autoload": {
+        "psr-4": {
+            "Youcode\\ApplicationWebECommerce\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "oughlane",
+            "email": "mohammedoughlane72@gmail.com"
+        }
+    ],
+    "require": {}
+}
