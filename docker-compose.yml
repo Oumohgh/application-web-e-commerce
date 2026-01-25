@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: electromo-web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./Public:/var/www/html/Public
+      - ./src:/var/www/html/src
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    container_name: electromo-db
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=rootpassword
+      - MYSQL_DATABASE=ecommerce
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./src/Core/db.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  db_data:
